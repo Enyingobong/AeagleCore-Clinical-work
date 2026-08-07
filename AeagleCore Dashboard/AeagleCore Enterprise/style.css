@@ -1,0 +1,315 @@
+ /* ==========================================================================
+           1. DESIGN SYSTEM & COLOR PALETTE (Based on aeglecore / Phydus Mockup)
+           ========================================================================== */
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #151c2e;
+            --bg-card-hover: #1e293b;
+            --bg-header: #0f172a;
+            --border-color: #1e293b;
+            --border-light: #334155;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --accent-cyan: #38bdf8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #c084fc;
+            --accent-pink: #f472b6;
+            
+            --status-critical: #ef4444;
+            --status-critical-bg: rgba(239, 68, 68, 0.12);
+            --status-urgent: #f97316;
+            --status-urgent-bg: rgba(249, 115, 22, 0.12);
+            --status-routine: #10b981;
+            --status-routine-bg: rgba(16, 185, 129, 0.12);
+            
+            --sidebar-width: 250px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f8fafc;
+            --bg-header: #ffffff;
+            --border-color: #e2e8f0;
+            --border-light: #cbd5e1;
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            
+            --status-critical-bg: #fee2e2;
+            --status-urgent-bg: #ffedd5;
+            --status-routine-bg: #d1fae5;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-primary); transition: all 0.25s ease; min-height: 100vh; }
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; border: none; font-family: inherit; }
+
+        .hidden { display: none !important; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+        .flex-gap { display: flex; align-items: center; gap: 0.75rem; }
+
+        /* Custom aeglecore Logo Styling */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+        .logo-cross {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px;
+        }
+        .logo-cross span { border-radius: 3px; }
+        .cross-1 { background: #c084fc; } /* Top-Left Purple */
+        .cross-2 { background: #3b82f6; } /* Top-Right Blue */
+        .cross-3 { background: #38bdf8; } /* Bottom-Left Cyan */
+        .cross-4 { background: #f472b6; } /* Bottom-Right Pink */
+
+        /* Buttons */
+        .btn {
+            padding: 0.55rem 1.1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .btn-primary { background: var(--accent-blue); color: #fff; }
+        .btn-primary:hover { opacity: 0.9; }
+        .btn-success { background: var(--status-routine); color: #fff; }
+        .btn-danger { background: var(--status-critical); color: #fff; }
+        .btn-outline { border: 1px solid var(--border-light); background: transparent; color: var(--text-primary); }
+        .btn-outline:hover { background: var(--bg-card-hover); }
+
+        /* ==========================================================================
+           2. NAVIGATION & TOP BAR
+           ========================================================================== */
+        header {
+            background: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .top-meta-bar {
+            padding: 0.4rem 1.5rem;
+            font-size: 0.8rem;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        .nav-main {
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sub-nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0 1.5rem;
+            border-top: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+        .sub-nav-tabs a {
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .sub-nav-tabs a.active, .sub-nav-tabs a:hover {
+            color: var(--accent-cyan);
+            border-bottom-color: var(--accent-cyan);
+        }
+
+        /* Status Pills */
+        .pill {
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .pill-critical { background: var(--status-critical-bg); color: var(--status-critical); border: 1px solid var(--status-critical); }
+        .pill-urgent { background: var(--status-urgent-bg); color: var(--status-urgent); border: 1px solid var(--status-urgent); }
+        .pill-routine { background: var(--status-routine-bg); color: var(--status-routine); border: 1px solid var(--status-routine); }
+        .pill-active { background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+
+        /* ==========================================================================
+           3. DOCTOR CLINICAL ENTERPRISE DASHBOARD (Matching Reference Image)
+           ========================================================================== */
+        .dashboard-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 1.5rem;
+        }
+
+        /* Metric Grid Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.2rem;
+            position: relative;
+        }
+        .metric-card h4 { font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.5px; }
+        .metric-card .value { font-size: 1.8rem; font-weight: 800; margin: 0.3rem 0; }
+        .metric-card .subtext { font-size: 0.8rem; color: var(--text-muted); }
+        .metric-icon { position: absolute; top: 1.2rem; right: 1.2rem; font-size: 1.4rem; opacity: 0.7; }
+
+        /* STAT Triage Alert Banner */
+        .stat-alert-banner {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid var(--status-critical);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .stat-alert-body { display: flex; align-items: center; gap: 1rem; }
+        .alert-icon-box {
+            width: 42px;
+            height: 42px;
+            background: var(--status-critical);
+            color: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        /* Patient Queue Table/Cards */
+        .queue-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
+        .queue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .filter-tabs { display: flex; background: var(--bg-main); padding: 3px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
+        .filter-btn { padding: 0.35rem 0.8rem; font-size: 0.8rem; background: transparent; color: var(--text-secondary); border-radius: 4px; font-weight: 600; }
+        .filter-btn.active { background: var(--accent-blue); color: #fff; }
+
+        .patient-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            gap: 1.2rem;
+            align-items: center;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .patient-card:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
+        .patient-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--border-color);
+            color: var(--accent-cyan);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+        .patient-info h3 { font-size: 1rem; font-weight: 700; }
+        .patient-info p { font-size: 0.82rem; color: var(--text-secondary); }
+        .mrn-tag { background: rgba(56, 189, 248, 0.1); color: var(--accent-cyan); padding: 1px 6px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-left: 6px; }
+
+        .vitals-inline { display: flex; gap: 1.2rem; font-size: 0.82rem; color: var(--text-secondary); }
+        .vitals-inline strong { color: var(--text-primary); }
+
+        /* Timeline Sidebar */
+        .timeline-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
+        .timeline-item {
+            background: var(--bg-main);
+            border-left: 3px solid var(--accent-blue);
+            padding: 0.85rem;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin-bottom: 0.8rem;
+        }
+        .timeline-item.active-item { border-left-color: var(--accent-cyan); }
+        .timeline-item.pending-item { border-left-color: var(--status-critical); }
+
+        /* ==========================================================================
+           4. AUTH & LANDING STYLES
+           ========================================================================== */
+        .landing-hero {
+            padding: 5rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .landing-hero h1 { font-size: 3.2rem; font-weight: 800; margin-bottom: 1rem; background: linear-gradient(135deg, #fff, var(--text-secondary)); background-clip: text; -webkit-text-fill-color: transparent; }
+        .landing-hero p { font-size: 1.2rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto 2rem; }
+
+        .auth-card {
+            max-width: 440px;
+            margin: 4rem auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+        }
+        .form-group { margin-bottom: 1.2rem; text-align: left; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-secondary); }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+        .form-group input:focus { outline: none; border-color: var(--accent-blue); }
+
+        @media (max-width: 1024px) {
+            .dashboard-container { grid-template-columns: 1fr; }
+            .patient-card { grid-template-columns: 1fr; gap: 0.5rem; }
+        }

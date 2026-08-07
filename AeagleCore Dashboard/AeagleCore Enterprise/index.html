@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aeglecore Clinical Enterprise | Phydus Clinico</title>
+    <!-- FontAwesome Icons & Inter Font -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==========================================================================
+       HEADER & CLINICAL NAVIGATION BAR
+       ========================================================================== -->
+    <header>
+
+        <!-- Top Metadata Header -->
+        <div class="top-meta-bar flex-between">
+            <div class="flex-gap">
+                
+                <span class="brand-logo" onclick="showView('landing-view')">
+                    <img src="IMG-20260729-WA0016(1).jpg" alt="EagleCore Logo" class="logo" width="200px" height="200px">
+                </span>
+                <span style="color: var(--text-muted); margin: 0 8px;">|</span>
+                <span style="font-weight: 600; color: var(--accent-cyan);">Metro Health General Hospital</span>
+                <span>• Medical Unit 4B</span>
+            </div>
+            <div class="flex-gap">
+                <span id="queue-count-badge" class="pill pill-active"><i class="fa-solid fa-users"></i> Queue: 4 Active</span>
+                <span class="pill pill-critical"><i class="fa-solid fa-circle-exclamation"></i> Critical: 1 Triage Alert</span>
+                <button class="btn btn-primary" style="padding: 0.35rem 0.8rem; font-size: 0.8rem;" onclick="openAdmitModal()"><i class="fa-solid fa-plus"></i> Admit Patient</button>
+                <button id="theme-toggle" class="btn btn-outline" style="padding: 0.35rem 0.6rem;"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+
+        <!-- Main Nav Header -->
+        <div class="nav-main">
+            <div class="flex-gap" id="public-nav">
+                <a href="#about" onclick="showView('landing-view')">About</a>
+                <a href="#services" onclick="showView('landing-view')">Services</a>
+                <a href="#doctors" onclick="showView('landing-view')">Specialists</a>
+            </div>
+
+            <div class="flex-gap" id="search-bar-container">
+                <div style="position: relative; width: 300px;">
+                    <input type="text" placeholder="Search MRN, Name, Condition..." style="width: 100%; padding: 0.45rem 0.8rem 0.45rem 2.2rem; border-radius: 20px; border: 1px solid var(--border-color); background: var(--bg-main); color: var(--text-primary); font-size: 0.85rem;">
+                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.8rem;"></i>
+                </div>
+            </div>
+
+            <div class="flex-gap">
+                <div id="auth-buttons">
+                    <button class="btn btn-outline" onclick="showAuth('login')">Login</button>
+                    <button class="btn btn-primary" onclick="showAuth('register')">Register</button>
+                </div>
+                <div id="user-profile-badge" class="hidden flex-gap">
+                    <div style="text-align: right;">
+                        <div id="nav-user-name" style="font-weight: 700; font-size: 0.9rem;">Dr. Sarah Vance, MD</div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Chief Attending Physician</div>
+                    </div>
+                    <button class="btn btn-outline" onclick="logout()" style="padding: 0.4rem 0.7rem;"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sub Navigation Tabs (Matching Screenshot) -->
+        <nav class="sub-nav-tabs" id="sub-nav-tabs">
+            <a href="#" class="active" onclick="switchTab('dashboard')"><i class="fa-solid fa-chart-line"></i> Clinical Dashboard</a>
+            <a href="#" onclick="switchTab('ehr')"><i class="fa-solid fa-folder-open"></i> EHR Patient Chart <span style="background: var(--accent-blue); color: white; padding: 1px 6px; border-radius: 10px; font-size: 0.7rem;">4</span></a>
+            <a href="#" onclick="switchTab('soap')"><i class="fa-solid fa-robot"></i> SOAP & AI Copilot</a>
+            <a href="#" onclick="switchTab('eprescribe')"><i class="fa-solid fa-pills"></i> e-Prescribing</a>
+            <a href="#" onclick="switchTab('telehealth')"><i class="fa-solid fa-video"></i> Telehealth Suite</a>
+            <a href="#" onclick="switchTab('labs')"><i class="fa-solid fa-vial"></i> Diagnostics & Labs</a>
+        </nav>
+    </header>
+
+    <!-- ==========================================================================
+       LANDING PAGE VIEW
+       ========================================================================== -->
+    <main id="landing-view">
+        <section class="landing-hero">
+            <div class="brand-logo" style="justify-content: center; font-size: 2.2rem; margin-bottom: 1.5rem;">
+                <div class="logo-cross" style="width: 38px; height: 38px;">
+                    <span class="cross-1"></span>
+                    <span class="cross-2"></span>
+                    <span class="cross-3"></span>
+                    <span class="cross-4"></span>
+                </div>
+                aeglecore clinical
+            </div>
+            <h1>Next-Generation Clinical Enterprise Intelligence</h1>
+            <p>Unified real-time triage, electronic health records, AI SOAP copilot, and telehealth automation for modern health systems.</p>
+            <div class="flex-gap" style="justify-content: center;">
+                <button class="btn btn-primary" style="padding: 0.8rem 1.8rem; font-size: 1rem;" onclick="showAuth('login')">Launch Enterprise Portal</button>
+                <button class="btn btn-outline" style="padding: 0.8rem 1.8rem; font-size: 1rem;" onclick="showAuth('register')">Register Patient Account</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+       AUTHENTICATION VIEW
+       ========================================================================== -->
+    <main id="auth-view" class="hidden">
+        <div class="auth-card">
+            <h2 id="auth-title" style="margin-bottom: 0.5rem; text-align: center;">System Access</h2>
+            <p style="text-align: center; color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1.5rem;">Select portal credentials below</p>
+            
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="auth-role">
+                        <option value="doctor">Doctor / Physician</option>
+                        <option value="patient">Patient Portal</option>
+                        <option value="admin">Clinical Administrator</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="auth-email" placeholder="physician@aeglecore.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="auth-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem; padding: 0.75rem;">Authenticate Access</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+       DOCTOR CLINICAL DASHBOARD (Matching Reference Mockup Exactly)
+       ========================================================================== -->
+    <main id="doctor-dashboard" class="dashboard-container hidden">
+        <!-- Main Panel -->
+        <section>
+            <!-- Metric KPI Cards Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>Today's Visits</h4>
+                    <div class="value" style="color: var(--accent-cyan);">18 Patients</div>
+                    <div class="subtext"><i class="fa-solid fa-circle-check" style="color: var(--status-routine);"></i> 12 Completed (66%)</div>
+                    <i class="fa-solid fa-users-medical metric-icon" style="color: var(--accent-cyan);"></i>
+                </div>
+                <div class="metric-card" style="border-color: rgba(239, 68, 68, 0.4);">
+                    <h4>Critical Triage</h4>
+                    <div class="value" style="color: var(--status-critical);">1 Immediate</div>
+                    <div class="subtext" style="color: var(--status-critical); font-weight: 600;"><i class="fa-solid fa-triangle-exclamation"></i> Marcus Thorne (Chest Pain)</div>
+                    <i class="fa-solid fa-heart-pulse metric-icon" style="color: var(--status-critical);"></i>
+                </div>
+                <div class="metric-card">
+                    <h4>Pending Diagnostics</h4>
+                    <div class="value" style="color: #f59e0b;">4 Test Reports</div>
+                    <div class="subtext">Troponin, CBC, Chest X-Ray</div>
+                    <i class="fa-solid fa-microscope metric-icon" style="color: #f59e0b;"></i>
+                </div>
+                <div class="metric-card">
+                    <h4>Telehealth Sessions</h4>
+                    <div class="value" style="color: var(--accent-blue);">3 Scheduled</div>
+                    <div class="subtext">Next: David Okafor @ 11:00 AM</div>
+                    <i class="fa-solid fa-video metric-icon" style="color: var(--accent-blue);"></i>
+                </div>
+            </div>
+
+            <!-- STAT Triage Alert Banner -->
+            <div class="stat-alert-banner">
+                <div class="stat-alert-body">
+                    <div class="alert-icon-box"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div>
+                        <div class="flex-gap" style="margin-bottom: 2px;">
+                            <strong style="color: var(--text-primary); font-size: 1.05rem;">STAT TRIAGE ALERT: Marcus Thorne (MRN: PHY-8903)</strong>
+                            <span class="pill pill-critical">HIGH RISK</span>
+                        </div>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary);">12-Lead ECG indicates ST depression in V4-V6 with BP 162/104. Troponin I sample sent to lab.</p>
+                    </div>
+                </div>
+                <button class="btn btn-danger" onclick="alert('Opening Emergency Chart for Marcus Thorne [PHY-8903]...')"><i class="fa-solid fa-bolt"></i> Open Emergency Chart</button>
+            </div>
+
+            <!-- Active Patient Queue Section -->
+            <div class="queue-section">
+                <div class="queue-header">
+                    <div class="flex-gap">
+                        <i class="fa-solid fa-hospital-user" style="color: var(--accent-cyan); font-size: 1.2rem;"></i>
+                        <h2 style="font-size: 1.1rem; font-weight: 700;">Active Patient Queue</h2>
+                    </div>
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" onclick="filterQueue('all', this)">All</button>
+                        <button class="filter-btn" onclick="filterQueue('critical', this)">Critical</button>
+                        <button class="filter-btn" onclick="filterQueue('urgent', this)">Urgent</button>
+                        <button class="filter-btn" onclick="filterQueue('routine', this)">Routine</button>
+                    </div>
+                </div>
+
+                <!-- Patient Queue List -->
+                <div id="patient-queue-list">
+                    <!-- Eleanor Vance -->
+                    <div class="patient-card" data-category="urgent">
+                        <div class="patient-avatar">EV</div>
+                        <div class="patient-info">
+                            <h3>Eleanor Vance <span style="font-weight: 400; font-size: 0.85rem; color: var(--text-secondary);">(64y Female)</span> <span class="mrn-tag">PHY-8902</span></h3>
+                            <p>Hypertension / Acute Bronchitis</p>
+                        </div>
+                        <div class="vitals-inline">
+                            <div>BP: <strong>148/92</strong></div>
+                            <div>HR: <strong>88 bpm</strong></div>
+                            <div>SpO2: <strong>95%</strong></div>
+                        </div>
+                        <div class="flex-gap">
+                            <span class="pill pill-urgent">URGENT</span>
+                            <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); cursor: pointer;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Marcus Thorne -->
+                    <div class="patient-card" data-category="critical" style="border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.03);">
+                        <div class="patient-avatar" style="background: rgba(239, 68, 68, 0.2); color: var(--status-critical);">MT</div>
+                        <div class="patient-info">
+                            <h3>Marcus Thorne <span style="font-weight: 400; font-size: 0.85rem; color: var(--text-secondary);">(42y Male)</span> <span class="mrn-tag">PHY-8903</span></h3>
+                            <p style="color: var(--status-critical); font-weight: 600;">Chest Tightness & Dyspnea</p>
+                        </div>
+                        <div class="vitals-inline">
+                            <div>BP: <strong style="color: var(--status-critical);">162/104</strong></div>
+                            <div>HR: <strong style="color: var(--status-critical);">110 bpm</strong></div>
+                            <div>SpO2: <strong style="color: var(--status-critical);">92%</strong></div>
+                        </div>
+                        <div class="flex-gap">
+                            <span class="pill pill-critical">CRITICAL</span>
+                            <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); cursor: pointer;"></i>
+                        </div>
+                    </div>
+
+                    <!-- Sophia Rodriguez -->
+                    <div class="patient-card" data-category="routine">
+                        <div class="patient-avatar">SR</div>
+                        <div class="patient-info">
+                            <h3>Sophia Rodriguez <span style="font-weight: 400; font-size: 0.85rem; color: var(--text-secondary);">(29y Female)</span> <span class="mrn-tag">PHY-8904</span></h3>
+                            <p>Annual Wellness & Allergy Evaluation</p>
+                        </div>
+                        <div class="vitals-inline">
+                            <div>BP: <strong>118/76</strong></div>
+                            <div>HR: <strong>72 bpm</strong></div>
+                            <div>SpO2: <strong>99%</strong></div>
+                        </div>
+                        <div class="flex-gap">
+                            <span class="pill pill-routine">ROUTINE</span>
+                            <i class="fa-solid fa-chevron-right" style="color: var(--text-muted); cursor: pointer;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Side Panel: Daily Timeline -->
+        <aside>
+            <div class="timeline-card">
+                <div class="flex-between" style="margin-bottom: 1rem;">
+                    <div class="flex-gap">
+                        <i class="fa-solid fa-calendar-day" style="color: var(--accent-cyan);"></i>
+                        <h3 style="font-size: 1rem; font-weight: 700;">Daily Timeline</h3>
+                    </div>
+                    <span style="font-size: 0.8rem; color: var(--text-secondary);">July 29, 2026</span>
+                </div>
+
+                <div class="timeline-item active-item">
+                    <div class="flex-between" style="margin-bottom: 4px;">
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-cyan);">09:30 AM</span>
+                        <span class="pill pill-active" style="padding: 1px 6px; font-size: 0.65rem;">ACTIVE</span>
+                    </div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">Eleanor Vance</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">In Consultation • Room 4B</div>
+                </div>
+
+                <div class="timeline-item pending-item">
+                    <div class="flex-between" style="margin-bottom: 4px;">
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--status-critical);">10:00 AM</span>
+                        <span class="pill pill-critical" style="padding: 1px 6px; font-size: 0.65rem;">PENDING</span>
+                    </div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">Marcus Thorne</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">STAT Triage Examination</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="flex-between" style="margin-bottom: 4px;">
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-secondary);">10:30 AM</span>
+                        <span style="font-size: 0.7rem; color: var(--text-muted);">QUEUED</span>
+                    </div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">Sophia Rodriguez</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Routine Wellness Check</div>
+                </div>
+
+                <div class="timeline-item" style="border-left-color: var(--accent-blue);">
+                    <div class="flex-between" style="margin-bottom: 4px;">
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent-blue);">11:00 AM</span>
+                        <span class="pill pill-active" style="padding: 1px 6px; font-size: 0.65rem; background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); border-color: var(--accent-blue);">VIRTUAL</span>
+                    </div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">David Okafor</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Telehealth Video Consultation</div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

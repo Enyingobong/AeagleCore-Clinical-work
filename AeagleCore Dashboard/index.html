@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EagleCore Clinical - Dashboard</title>
+    <!-- Google Fonts & Lucide Icons for clean medical UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide@latest/dist/lucide.css">
+    <!-- Custom CSS for additional styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div>
+            <div class="logo-area">
+                <img src="IMG-20260729-WA0016(1).jpg" alt="EagleCore Logo" class="logo" width="200px" height="200px">
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+                <li><a href="#"><i data-lucide="users"></i> Patients</a></li>
+                <li><a href="#"><i data-lucide="calendar"></i> Appointments</a></li>
+                <li><a href="#"><i data-lucide="folder-heart"></i> Lab Results</a></li>
+                <li><a href="#"><i data-lucide="bar-chart-3"></i> Analytics</a></li>
+                <li><a href="#"><i data-lucide="settings"></i> Settings</a></li>
+            </ul>
+        </div>
+        <div class="user-profile-footer">
+            <div class="avatar">DR</div>
+            <div>
+                <h4 style="font-size: 0.9rem; font-weight: 600;">Dr. Alex Reed</h4>
+                <p style="font-size: 0.8rem; color: #94a3b8;">Cardiologist</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Section -->
+    <main>
+        <!-- Header -->
+        <header>
+            <div class="search-bar">
+                <i data-lucide="search"></i>
+                <input type="text" id="patientSearch" placeholder="Search patients, EHR ids, or dates...">
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn">
+                    <i data-lucide="bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn"><i data-lucide="user"></i></button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Workspace -->
+        <div class="workspace">
+            <div class="welcome-sec">
+                <div>
+                    <h1>Welcome back, Dr. Reed</h1>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Here is your clinical overview for today.</p>
+                </div>
+                <div class="date-badge">
+                    <i data-lucide="calendar-days" style="width: 18px;"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+
+            <!-- Top Medical Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Total Appts</h3>
+                        <p>18</p>
+                    </div>
+                    <div class="metric-icon blue"><i data-lucide="calendar-check"></i></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>In Queue</h3>
+                        <p id="queueCount">4</p>
+                    </div>
+                    <div class="metric-icon amber"><i data-lucide="user-check"></i></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Labs Pending</h3>
+                        <p>7</p>
+                    </div>
+                    <div class="metric-icon emerald"><i data-lucide="clipboard-list"></i></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-info">
+                        <h3>Critical Alerts</h3>
+                        <p style="color: var(--color-danger)">2</p>
+                    </div>
+                    <div class="metric-icon rose"><i data-lucide="alert-triangle"></i></div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Dynamic Panels -->
+            <div class="dashboard-layout">
+                <!-- Left Panel: Patient Appointments Status -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Today's Patient Queue</h2>
+                        <span style="font-size: 0.85rem; color: var(--color-brand); font-weight: 600; cursor: pointer;">View Full Schedule</span>
+                    </div>
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Patient Name</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queueTableBody">
+                            <!-- Dynamic row injection -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Right Panel: Clinical Notifications & Vitals Alerts -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Critical Telemetry Alerts</h2>
+                        <i data-lucide="more-horizontal" style="color: var(--text-muted); cursor: pointer;"></i>
+                    </div>
+                    <div class="alerts-list">
+                        <div class="alert-item">
+                            <div class="alert-indicator high"></div>
+                            <div class="alert-details">
+                                <p>Room 302 - Marcus Vance</p>
+                                <span>SpO2 dropped below 90% (88% detected)</span>
+                            </div>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-indicator high"></div>
+                            <div class="alert-details">
+                                <p>Outpatient - Clara Oswald</p>
+                                <span>Critical Lab: Troponin level elevated</span>
+                            </div>
+                        </div>
+                        <div class="alert-item">
+                            <div class="alert-indicator medium"></div>
+                            <div class="alert-details">
+                                <p>Room 105 - Arthur Pendelton</p>
+                                <span>HR exceeding baseline thresholds (112 BPM)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

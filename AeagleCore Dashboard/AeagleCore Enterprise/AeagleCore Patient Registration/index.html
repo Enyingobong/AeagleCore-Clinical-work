@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeagleCore Clinical - Patient Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="registration-container">
+        <header class="form-header">
+            <div class="logo"><img src="IMG-20260729-WA0016(1).jpg" alt="EagleCore Logo" class="logo" width="200px" height="200px"></div>
+            <h1>New Patient Registration</h1>
+            <p>Please complete the form below to register with our clinical network.</p>
+        </header>
+
+        <form id="registrationForm" novalidate>
+            <!-- Section 1: Personal Information -->
+            <section class="form-section">
+                <h2>Personal Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                        <span class="error-message">Name is required</span>
+                    </div>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth *</label>
+                            <input type="date" id="dob" name="dob" required>
+                            <span class="error-message">Valid date of birth is required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" name="gender" required>
+                                <option value="" disabled selected>Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer-not-to-say">Prefer not to say</option>
+                            </select>
+                            <span class="error-message">Please select a gender</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Contact Details -->
+            <section class="form-section">
+                <h2>Contact & Communication</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+                        <span class="error-message">Enter a valid email address</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="(555) 000-0000">
+                        <span class="error-message">Enter a valid 10-digit phone number</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Insurance & Medical Information -->
+            <section class="form-section">
+                <h2>Insurance & Medical Notes</h2>
+                <div class="form-grid">
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="insuranceProvider">Insurance Provider</label>
+                            <input type="text" id="insuranceProvider" name="insuranceProvider" placeholder="e.g., Blue Cross">
+                        </div>
+                        <div class="form-group">
+                            <label for="policyNumber">Policy Number</label>
+                            <input type="text" id="policyNumber" name="policyNumber" placeholder="e.g., XJK123456789">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medicalNotes">Known Allergies or Medical Conditions (Optional)</label>
+                        <textarea id="medicalNotes" name="medicalNotes" rows="4" placeholder="List any chronic conditions, allergies, or current medications..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Complete Registration</button>
+            </div>
+        </form>
+
+        <div id="successMessage" class="success-card hidden">
+            <div class="success-icon">✓</div>
+            <h2>Registration Successful!</h2>
+            <p>Thank you for registering with EagleCore Clinical. Your file has been securely created.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
